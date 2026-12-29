@@ -18,6 +18,11 @@ def test_login_success(page: Page):
     login(page, "standard_user", PW)
     expect(page).to_have_url(URL + "/inventory.html")
 
+    page.locator("#react-burger-menu-btn").click()
+    expect(page.locator("#logout_sidebar_link")).to_be_visible()
+
+    page.locator("#logout_sidebar_link").click()
+    expect(page).to_have_url(URL + "/")
 
 @pytest.mark.parametrize("user, pw, message", [
     ("locked_out_user", PW, "locked out"),
@@ -26,6 +31,7 @@ def test_login_success(page: Page):
     ("standard_user", "", "Password is required"),
     ("admin", "admin", "do not match"),
     ("", "", "Epic sadface: Username is required"),
+
 ])
 def test_login_fail(page: Page, user, pw, message):
     login(page, user, pw)
