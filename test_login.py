@@ -20,6 +20,7 @@ def test_login_success(page: Page):
 
     page.locator("#react-burger-menu-btn").click()
     expect(page.locator("#logout_sidebar_link")).to_be_visible()
+    expect(page.locator("#about_sidebar_link")).to_be_visible()
 
     page.locator("#logout_sidebar_link").click()
     expect(page).to_have_url(URL + "/")
